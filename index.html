@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#195579">
+<link rel="icon" href="data:,">
+<title>睡鲸升降港 · Whale Post</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#fff9e6;background:#225c86;font:15px system-ui,"PingFang SC",sans-serif;user-select:none;overflow:hidden}
+#splash{display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at bottom,#8ed2df,#246584 55%,#153756);letter-spacing:.14em}
+#splash svg{animation:float 2.6s infinite ease-in-out}
+@keyframes float{50%{transform:translateY(-13px) rotate(-7deg)}}
+h1,h2{margin:.24em 0;font-family:"Songti SC","Noto Serif SC",serif;letter-spacing:.13em}
+canvas{display:block;touch-action:none;cursor:grab}
+header,aside,footer{position:fixed;pointer-events:none;text-shadow:0 2px 8px #0a46677a}
+header{left:4vw;top:5vh}
+h1{font-size:clamp(25px,2.55vw,42px);line-height:1.1}
+small{font:600 10px system-ui;letter-spacing:.34em}
+header small{display:flex;align-items:center;gap:.6em;color:#fce2a4}
+header small:after{content:"";width:32px;height:1px;background:currentColor}
+aside{right:4vw;top:5vh;display:flex;gap:12px;align-items:center}
+output,button,footer b{border:1px solid #efffff59;background:#113957c9;box-shadow:0 4px 18px #00355d24,inset 0 1px 1px #fff1;border-radius:30px;color:inherit;backdrop-filter:blur(12px)}
+button{pointer-events:auto;width:44px;height:44px;font:24px system-ui;cursor:pointer;display:grid;place-items:center}
+button:hover{background:#19577e}
+output{display:flex;align-items:center;gap:9px;padding:8px 18px;font-size:13px}
+output strong{font:600 20px/26px Georgia;color:#ffdf91;min-width:.6em;text-align:center}
+i{height:14px;width:1px;background:#fff6;margin:0 4px}
+footer{bottom:max(4vh,env(safe-area-inset-bottom));width:100%;text-align:center}
+footer b{display:inline-block;font-size:14px;letter-spacing:.07em;font-weight:500;padding:11px 22px}
+footer span{color:#ffdf91}
+footer div{font-size:12px;margin-top:9px;letter-spacing:.1em;color:white;text-shadow:0 1px 4px #024161,0 0 9px #194c64}
+@media(max-width:650px){
+ header,aside{top:max(4vh,env(safe-area-inset-top))}
+ h1{font-size:22px}small{font-size:8px}header small:after{width:15px}
+ aside{gap:5px} output{gap:5px;font-size:11px;padding:6px 10px}i{margin:0 1px}output strong{font-size:16px}
+ button{width:38px;height:38px}footer b{font-size:12px;padding:10px 14px}footer{bottom:7vh}
+}
+@media(max-height:550px){footer{bottom:2vh}footer div{display:none}footer b{padding:6px 12px;font-size:12px}header,aside{top:3vh}h1{font-size:20px}}
+</style>
+  <script type="module" crossorigin src="/whale-pneumatic-web/assets/index-BX587EW6.js"></script>
+</head>
+<body>
+<div id="splash" role="status">
+<svg width="92" height="70" viewBox="0 0 100 70" fill="#ffde90"><path d="M12 32Q7 19 1 18Q16 13 20 26Q23 13 37 14Q34 25 24 31Q24 43 41 29C82-5 113 46 83 55Q34 71 12 32"/><path stroke="#215572" fill="none" stroke-width="3" d="M72 35q5 6 10 0"/><path d="M62 16Q50 4 55 2T62 16M65 15Q67 1 74 5T65 15"/></svg>
+<h2>睡鲸升降港</h2>正在装填云端来信
+</div>
+<header><small>✦ WHALE POST</small><h1>睡鲸升降港</h1></header>
+<aside><output>燕衔 <strong id="high">0</strong><i></i>低盘 <strong id="low">0</strong></output><button id="reset" aria-label="复位" title="复位"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a8 8 0 1 1 2 7M4 5v6h6"/></svg></button></aside>
+<footer><b id="hint"></b><div>拖空白环绕　·　滚轮或双指缩放</div></footer>
+<!-- GAME-LOADING-BOOT:START -->
+<style data-game-loading>
+#splash{position:fixed;inset:0;z-index:2147483647;transition:opacity .32s ease}
+#splash[data-loading-state="done"]{opacity:0;pointer-events:none}
+#splash [data-loading-progress]{display:flex;align-items:center;gap:10px;width:min(240px,64vw);margin-top:12px}
+#splash [data-loading-progress][hidden]{display:none}
+#splash [data-loading-progress] progress{flex:1;height:6px;accent-color:currentColor}
+#splash [data-loading-percent]{font-style:normal;font-size:12px;letter-spacing:.04em;min-width:3em;text-align:right;font-variant-numeric:tabular-nums;opacity:.88}
+#splash [data-loading-retry]{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:16px}
+#splash [data-loading-retry][hidden]{display:none}
+#splash [data-loading-error]{margin:0;font-size:13px;opacity:.9;letter-spacing:.04em}
+#splash [data-loading-retry-btn]{appearance:none;border:1px solid currentColor;background:transparent;color:inherit;padding:7px 18px;border-radius:999px;font:inherit;font-size:13px;letter-spacing:.08em;cursor:pointer}
+#splash [data-loading-retry-btn]:hover{opacity:.82}
+@media (prefers-reduced-motion:reduce){#splash{transition:none}}
+</style>
+<script data-game-loading>
+(function(){
+  var el=document.getElementById('splash');
+  if(!el||window.__GAME_LOADING__)return;
+  el.setAttribute('data-loading-state','loading');
+  var textEl=el.querySelector('[data-loading-text]')||el.querySelector('span');
+  if(textEl)textEl.setAttribute('data-loading-text','');
+  var progWrap=el.querySelector('[data-loading-progress]');
+  if(!progWrap){
+    progWrap=document.createElement('div');
+    progWrap.setAttribute('data-loading-progress','');
+    progWrap.hidden=true;
+    progWrap.innerHTML='<progress value="0" max="1" aria-label="加载进度"></progress><em data-loading-percent></em>';
+    el.appendChild(progWrap);
+  }
+  var bar=progWrap.querySelector('progress');
+  var pct=progWrap.querySelector('[data-loading-percent]');
+  var retryWrap=el.querySelector('[data-loading-retry]');
+  if(!retryWrap){
+    retryWrap=document.createElement('div');
+    retryWrap.setAttribute('data-loading-retry','');
+    retryWrap.hidden=true;
+    retryWrap.innerHTML='<p data-loading-error></p><button type="button" data-loading-retry-btn>重新加载</button>';
+    el.appendChild(retryWrap);
+  }
+  var errEl=retryWrap.querySelector('[data-loading-error]');
+  var retryBtn=retryWrap.querySelector('[data-loading-retry-btn]');
+  if(retryBtn){retryBtn.onclick=function(){location.reload();};}
+  var state='loading';
+  var STALL_MS=45000;
+  var slowMsg='加载耗时较长，可点击重试';
+  var slowTimer=0;
+  var lastRatio=-1;
+  var lastMsg=textEl?textEl.textContent:'';
+  function clearSlow(){
+    if(slowTimer){clearTimeout(slowTimer);slowTimer=0;}
+  }
+  function hideSlow(){
+    el.removeAttribute('data-loading-slow');
+    if(errEl&&errEl.textContent===slowMsg)errEl.textContent='';
+    if(state==='loading')retryWrap.hidden=true;
+  }
+  function armSlow(){
+    clearSlow();
+    if(state!=='loading')return;
+    slowTimer=setTimeout(function(){
+      if(state!=='loading')return;
+      el.setAttribute('data-loading-slow','true');
+      if(errEl&&!errEl.textContent)errEl.textContent=slowMsg;
+      retryWrap.hidden=false;
+    },STALL_MS);
+  }
+  function bumpSlow(){
+    hideSlow();
+    armSlow();
+  }
+  armSlow();
+  function cleanup(){
+    clearSlow();
+    window.removeEventListener('error',onErr,true);
+    window.removeEventListener('unhandledrejection',onRej);
+  }
+  function fail(msg){
+    if(state==='done')return;
+    state='error';
+    cleanup();
+    el.removeAttribute('data-loading-slow');
+    el.setAttribute('data-loading-state','error');
+    if(errEl)errEl.textContent=msg||'资源加载失败，请检查网络后重试';
+    retryWrap.hidden=false;
+  }
+  function onErr(e){
+    if(state!=='loading')return;
+    var t=e&&e.target;
+    if(t&&t!==window&&(t.tagName==='SCRIPT'||(t.tagName==='LINK'&&t.rel==='stylesheet'))){
+      fail('核心资源加载失败，请检查网络后重试');
+      return;
+    }
+    if(e&&e.error){fail('游戏启动异常，请点击重新加载');}
+  }
+  function onRej(){
+    if(state!=='loading')return;
+    fail('资源初始化失败，请点击重新加载');
+  }
+  window.addEventListener('error',onErr,true);
+  window.addEventListener('unhandledrejection',onRej);
+  window.__GAME_LOADING__={
+    getState:function(){return state;},
+    setMessage:function(msg){
+      if(state!=='loading'||!msg)return;
+      var s=String(msg);
+      if(textEl)textEl.textContent=s;
+      if(s!==lastMsg){lastMsg=s;bumpSlow();}
+    },
+    setProgress:function(loaded,total,msg){
+      if(state!=='loading')return;
+      var advanced=false;
+      if(msg){
+        var s=String(msg);
+        if(textEl)textEl.textContent=s;
+        if(s!==lastMsg){lastMsg=s;lastRatio=-1;advanced=true;}
+      }
+      if(typeof total==='number'&&total>0&&typeof loaded==='number'&&loaded>=0){
+        var r=Math.max(0,Math.min(1,loaded/total));
+        progWrap.hidden=false;
+        if(bar)bar.value=r;
+        if(pct)pct.textContent=Math.round(r*100)+'%';
+        if(r>lastRatio){lastRatio=r;advanced=true;}
+      }
+      if(advanced)bumpSlow();
+    },
+    fail:fail,
+    ready:function(){
+      if(state!=='loading')return;
+      state='done';
+      cleanup();
+      var remove=function(){if(el.parentNode)el.parentNode.removeChild(el);};
+      var hide=function(){
+        el.setAttribute('data-loading-state','done');
+        el.addEventListener('transitionend',remove,{once:true});
+        setTimeout(remove,500);
+      };
+      if(typeof requestAnimationFrame==='function')requestAnimationFrame(hide);
+      else hide();
+    }
+  };
+})();
+</script>
+<!-- GAME-LOADING-BOOT:END -->
+</body></html>
